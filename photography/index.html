@@ -43,5 +43,51 @@ footer{padding:35px 7%;border-top:1px solid #292929;color:#888;font-size:12px;di
 <span>ZEUSS CREATIVE®</span>
 <span>VISUALS WITH INTENTION.</span>
 </footer>
+  <script>
+const photos = [...document.querySelectorAll('.gallery img')];
+let current = 0;
+
+const viewer = document.createElement('div');
+viewer.style.cssText = `
+position:fixed;inset:0;background:rgba(0,0,0,.96);
+z-index:9999;display:none;align-items:center;
+justify-content:center;padding:20px;
+`;
+
+viewer.innerHTML = `
+<button id="closePhoto" style="position:absolute;top:25px;right:25px;background:none;color:white;border:0;font-size:38px">×</button>
+<button id="prevPhoto" style="position:absolute;left:15px;background:none;color:white;border:0;font-size:40px">‹</button>
+<img id="fullPhoto" style="max-width:90%;max-height:80vh;object-fit:contain">
+<button id="nextPhoto" style="position:absolute;right:15px;background:none;color:white;border:0;font-size:40px">›</button>
+`;
+
+document.body.appendChild(viewer);
+
+function showPhoto(index) {
+current = (index + photos.length) % photos.length;
+document.getElementById('fullPhoto').src = photos[current].src;
+viewer.style.display = 'flex';
+}
+
+photos.forEach((photo, index) => {
+photo.style.cursor = 'pointer';
+photo.addEventListener('click', () => showPhoto(index));
+});
+
+document.getElementById('closePhoto').onclick = () => viewer.style.display = 'none';
+document.getElementById('prevPhoto').onclick = () => showPhoto(current - 1);
+document.getElementById('nextPhoto').onclick = () => showPhoto(current + 1);
+
+viewer.addEventListener('click', e => {
+if (e.target === viewer) viewer.style.display = 'none';
+});
+
+document.addEventListener('keydown', e => {
+if (viewer.style.display !== 'flex') return;
+if (e.key === 'Escape') viewer.style.display = 'none';
+if (e.key === 'ArrowRight') showPhoto(current + 1);
+if (e.key === 'ArrowLeft') showPhoto(current - 1);
+});
+</script>
 </body>
 </html>
