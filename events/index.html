@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events | ZEUSS CREATIVE</title>
+<meta name="description" content="Event photography by Zeuss Creative. Moments, people and stories captured with intention.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#0b0b0b;
+  --ivory:#eeeae2;
+  --grey:#99958d;
+  --red:#b62d24;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--black);
+  color:var(--ivory);
+  font-family:'DM Sans',sans-serif;
+}
+a {color:inherit;text-decoration:none}
+header {
+  padding:30px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #292929;
+}
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:700;
+}
+.logo span {color:var(--red)}
+nav {font-size:11px;letter-spacing:3px}
+.intro {
+  padding:100px 6% 55px;
+}
+.eyebrow {
+  color:var(--red);
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:25px;
+}
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(55px,10vw,115px);
+  line-height:.95;
+  text-transform:uppercase;
+  max-width:900px;
+}
+h1 em {color:var(--red);font-weight:500}
+.description {
+  color:#aaa;
+  margin-top:30px;
+  line-height:1.9;
+  max-width:520px;
+  font-size:14px;
+}
+.gallery-heading {
+  padding:35px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #292929;
+}
+.gallery-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+}
+.gallery-heading span {
+  color:var(--grey);
+  font-size:11px;
+  letter-spacing:2px;
+}
+.gallery {
+  padding:0 6% 90px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.photo {
+  overflow:hidden;
+  background:#191919;
+  cursor:pointer;
+  position:relative;
+}
+.photo img {
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  transition:transform .6s ease;
+}
+.photo:hover img {transform:scale(1.035)}
+.photo.wide {grid-column:span 2}
+.photo.wide img {aspect-ratio:16/9}
+.photo.tall img {aspect-ratio:3/4}
+.note {
+  padding:22px 6%;
+  color:#aaa;
+  font-size:12px;
+  border-top:1px solid #292929;
+  line-height:1.8;
+}
+footer {
+  padding:50px 6%;
+  border-top:1px solid #292929;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+footer strong {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+}
+footer p {font-size:11px;color:#999}
+.lightbox {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.lightbox img {
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+}
+.lightbox button {
+  position:absolute;
+  top:20px;
+  right:25px;
+  background:none;
+  color:white;
+  border:0;
+  font-size:35px;
+  cursor:pointer;
+}
+@media(max-width:600px) {
+  .gallery {gap:8px;padding-left:4%;padding-right:4%}
+  .intro {padding-top:75px}
+  .gallery-heading {padding:25px 4%}
+  .gallery-heading h2 {font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="../index.html">ZC<span>.</span></a>
+  <nav>ZEUSS CREATIVE / EVENTS</nav>
+</header>
+
+<section class="intro">
+  <p class="eyebrow">01 / THE EVENT ARCHIVE</p>
+  <h1>Moments.<br><em>People.</em><br>Stories.</h1>
+  <p class="description">
+    We document the energy, emotion and details that make
+    every occasion unforgettable. A collection of moments
+    captured through the Zeuss Creative lens.
+  </p>
+</section>
+
+<section class="gallery-heading">
+  <h2>Selected Events</h2>
+  <span>ZEUSS CREATIVE ©</span>
+</section>
+
+<section class="gallery">
+
+  <!-- Replace these image links with your photographs -->
+
+  <div class="photo wide" onclick="openImage(this)">
+    <img src="images/event-01.jpg" alt="Event photograph 1">
+  </div>
+
+  <div class="photo" onclick="openImage(this)">
+    <img src="images/event-02.jpg" alt="Event photograph 2">
+  </div>
+
+  <div class="photo" onclick="openImage(this)">
+    <img src="images/event-03.jpg" alt="Event photograph 3">
+  </div>
+
+  <div class="photo wide" onclick="openImage(this)">
+    <img src="images/event-04.jpg" alt="Event photograph 4">
+  </div>
+
+  <div class="photo" onclick="openImage(this)">
+    <img src="images/event-05.jpg" alt="Event photograph 5">
+  </div>
+
+  <div class="photo" onclick="openImage(this)">
+    <img src="images/event-06.jpg" alt="Event photograph 6">
+  </div>
+
+</section>
+
+<p class="note">
+  Every frame tells a story. Every story deserves to be seen.
+</p>
+
+<footer>
+  <strong>ZEUSS CREATIVE<span style="color:#b62d24">.</span></strong>
+  <p>PHOTOGRAPHY · MOVING IMAGES · CREATIVE DIRECTION</p>
+  <p>© 2026 ZEUSS CREATIVE</p>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+  <button aria-label="Close">&times;</button>
+  <img id="lightboxImage" src="" alt="Expanded event photograph">
+</div>
+
+<script>
+function openImage(element) {
+  document.getElementById('lightboxImage').src =
+    element.querySelector('img').src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeImage() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+document.addEventListener('keydown', function(e) {
+  if(e.key === 'Escape') closeImage();
+});
+</script>
+
+</body>
+</html>
